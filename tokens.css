@@ -1,0 +1,137 @@
+/* Fluxo Familiar — Sprint 0 · design tokens v0.1
+ * Standalone. Default dark; apply data-theme="light" to the root to switch.
+ * All values represent original product direction, not third-party identities.
+ */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --ff-bg: #0D0F12;
+  --ff-surface: #14171B;
+  --ff-surface-raised: #1B1F24;
+  --ff-surface-hover: #232A30;
+  --ff-text: #F3F6F7;
+  --ff-text-secondary: #A7B0BA;
+  --ff-divider: #313842;
+  --ff-border-control: #657582;
+  --ff-brand: #80D4B6;
+  --ff-brand-on: #10281F;
+  --ff-brand-soft: #223B33;
+  --ff-success: #80D4B6;
+  --ff-danger: #FF9393;
+  --ff-warning: #F3C277;
+  --ff-info: #88B8F8;
+  --ff-neutral: #A7B0BA;
+  --ff-focus: #80D4B6;
+  --ff-overlay: rgba(0, 0, 0, .62);
+  --ff-shadow: 0 10px 32px rgba(0, 0, 0, .22);
+  /* Semantic chart series must be paired with label, sign or pattern. */
+  --ff-chart-income: var(--ff-success);
+  --ff-chart-expense: var(--ff-danger);
+  --ff-chart-projection: var(--ff-info);
+  --ff-chart-unknown: var(--ff-neutral);
+
+  --ff-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --ff-text-xs: .75rem;
+  --ff-text-sm: .875rem;
+  --ff-text-md: 1rem;
+  --ff-text-lg: 1.25rem;
+  --ff-text-xl: 1.5rem;
+  --ff-text-2xl: 2rem;
+  --ff-text-3xl: 2.5rem;
+  --ff-leading-tight: 1.25;
+  --ff-leading-body: 1.5;
+  --ff-weight-normal: 400;
+  --ff-weight-medium: 500;
+  --ff-weight-semibold: 600;
+  --ff-weight-bold: 700;
+
+  --ff-space-1: 4px;
+  --ff-space-2: 8px;
+  --ff-space-3: 12px;
+  --ff-space-4: 16px;
+  --ff-space-5: 24px;
+  --ff-space-6: 32px;
+  --ff-space-7: 48px;
+  --ff-radius-sm: 8px;
+  --ff-radius-md: 12px;
+  --ff-radius-lg: 16px;
+  --ff-radius-pill: 9999px;
+  --ff-icon-size: 20px;
+  --ff-icon-stroke: 1.75;
+  --ff-touch-min: 44px;
+
+  --ff-content-max: 1420px;
+  --ff-sidebar-width: 224px;
+  --ff-grid-cols: 4;
+  --ff-grid-gap: var(--ff-space-3);
+  --ff-gutter: var(--ff-space-4);
+  --ff-nav-height: 64px;
+  --ff-transition-fast: 120ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ff-bg: #F6F8F8;
+  --ff-surface: #FFFFFF;
+  --ff-surface-raised: #EDF1F1;
+  --ff-surface-hover: #E5ECEB;
+  --ff-text: #152322;
+  --ff-text-secondary: #52615E;
+  --ff-divider: #D7DEDC;
+  --ff-border-control: #657582;
+  --ff-brand: #145D4C;
+  --ff-brand-on: #FFFFFF;
+  --ff-brand-soft: #DDEEE8;
+  --ff-success: #145D4C;
+  --ff-danger: #A1202E;
+  --ff-warning: #795000;
+  --ff-info: #245A9B;
+  --ff-neutral: #52615E;
+  --ff-focus: #145D4C;
+  --ff-overlay: rgba(21, 35, 34, .45);
+  --ff-shadow: 0 10px 32px rgba(21, 35, 34, .12);
+}
+
+@media (min-width: 768px) {
+  :root, [data-theme] {
+    --ff-grid-cols: 8;
+    --ff-grid-gap: var(--ff-space-4);
+    --ff-gutter: var(--ff-space-5);
+  }
+}
+@media (min-width: 1024px) {
+  :root, [data-theme] {
+    --ff-grid-cols: 12;
+    --ff-grid-gap: var(--ff-space-4);
+    --ff-gutter: var(--ff-space-6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme] { --ff-transition-fast: 0ms; }
+}
+
+/* Opt-in helpers, never style every button or page globally. */
+.ff-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ff-content-max);
+  margin-inline: auto;
+  padding-inline: var(--ff-gutter);
+}
+.ff-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ff-grid-cols), minmax(0, 1fr));
+  gap: var(--ff-grid-gap);
+}
+.ff-money {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -.025em;
+}
+.ff-focusable:focus-visible {
+  outline: 2px solid var(--ff-focus);
+  outline-offset: 3px;
+}
+.ff-hit {
+  min-inline-size: var(--ff-touch-min);
+  min-block-size: var(--ff-touch-min);
+}
