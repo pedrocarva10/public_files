@@ -19,4 +19,4 @@ This is a newly published prototype; it does not yet have verified external usag
 
 Demonstração independente de gestão financeira familiar com dados exclusivamente fictícios. Abra `index.html` para experimentar a projeção de caixa, identificação de déficit e simulação reversível. Não coleta dados, não integra bancos e não representa um produto pronto para produção.
 
-Contributions and constructive feedback are welcome. Licensed under MIT.
+Constructive feedback is welcome. No open-source license has been granted yet.
