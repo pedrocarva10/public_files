@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Fluxo Familiar · Laboratório de produto</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-10M15 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>fluxo<span class="brand-sub">familiar</span></span></div>
+  <div class="top-actions"><span class="badge"><i aria-hidden="true"></i> Demo fictícia</span><button id="theme-toggle" type="button" class="icon-button" aria-label="Ativar tema claro" title="Alterar tema"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+</header>
+<main>
+  <nav aria-label="Etapas do exemplo" class="stepper">
+    <button type="button" class="step" data-step="0" aria-current="step"><span>1</span> Começar</button>
+    <button type="button" class="step" data-step="1" disabled><span>2</span> Conferir</button>
+    <button type="button" class="step" data-step="2" disabled><span>3</span> Entender</button>
+  </nav>
+  <section id="onboarding" data-view="0" aria-labelledby="welcome">
+    <div class="hero">
+      <div class="eyebrow">Uma decisão melhor por vez</div>
+      <h1 id="welcome" tabindex="-1">Saiba se o dinheiro<br class="desktop-only"> vai dar até o próximo mês.</h1>
+      <p>Veja quanto tem hoje, o que pode faltar nos próximos dias e qual ação pode proteger seu caixa.</p>
+      <div class="promise"><span class="promise-icon" aria-hidden="true">✓</span><div><strong>Experimente em 30 segundos</strong><small>Sem cadastro, sem conectar banco e sem inserir informações pessoais.</small></div></div>
+    </div>
+    <div class="panel intro">
+      <h2>Como você quer experimentar?</h2>
+      <p class="muted">Escolha um perfil fictício. O exemplo é o mesmo e não salva nenhum dado.</p>
+      <fieldset class="choice-grid">
+        <legend class="sr-only">Perfil de teste</legend>
+        <label class="choice"><input type="radio" name="profile" value="solo" checked><span class="choice-symbol" aria-hidden="true">◎</span><span><strong>Individual</strong><small>Meu dinheiro</small></span></label>
+        <label class="choice"><input type="radio" name="profile" value="family"><span class="choice-symbol" aria-hidden="true">◉</span><span><strong>Em família</strong><small>Dinheiro juntos</small></span></label>
+      </fieldset>
+      <button type="button" class="primary" id="start-demo">Usar dados de exemplo <span aria-hidden="true">→</span></button>
+      <p class="micro">Nenhum dado é coletado, enviado ou armazenado.</p>
+    </div>
+  </section>
+  <section id="review" data-view="1" aria-labelledby="review-title" hidden>
+    <div class="section-heading">
+      <div class="eyebrow">Exemplo de importação</div><h1 id="review-title" tabindex="-1">Cada dinheiro tem seu lugar.</h1>
+      <p>Em um sistema real, você importaria extratos ou conectaria suas contas. Aqui, mostramos apenas uma simulação de como funciona a conferência.</p>
+    </div>
+    <div class="panel source-panel">
+      <div class="panel-heading"><span class="source-icon" aria-hidden="true">▤</span><div><h2>2 fontes fictícias</h2><small>Conta principal + cartão de crédito</small></div><span class="status ready">Exemplo carregado</span></div>
+      <div class="summary-row"><span>Saldo disponível no início do mês</span><strong>R$ 600</strong></div>
+      <div class="receipt"><span class="receipt-icon income-icon" aria-hidden="true">↙</span><div><strong>Transferência de R$ 200</strong><small>Entre duas contas do mesmo perfil</small></div><span class="tag">Sem efeito no total</span></div>
+      <div class="receipt"><span class="receipt-icon card-icon" aria-hidden="true">▰</span><div><strong>Compras no cartão: R$ 300</strong><small>Fatura prevista para dia 10</small></div><span class="tag">Sem duplicar</span></div>
+      <div class="note"><span aria-hidden="true">✓</span> A transferência não é uma renda nova e a compra não será contada duas vezes no caixa.</div>
+    </div>
+    <div class="panel future-preview">
+      <h2>Compromissos fictícios</h2>
+      <p class="muted">Valores de cenário, sem confirmação real.</p>
+      <div class="schedule-row"><span>Dia 5</span><span>Recebimento previsto</span><strong class="income">+R$ 500</strong></div>
+      <div class="schedule-row"><span>Dia 10</span><span>Aluguel + fatura</span><strong class="expense">−R$ 1.500</strong></div>
+      <div class="schedule-row"><span>Dia 15</span><span>Recebimento previsto</span><strong class="income">+R$ 1.200</strong></div>
+    </div>
+    <button type="button" class="primary" id="show-prumo">Ver o que isso significa <span aria-hidden="true">→</span></button>
+  </section>
+  <section id="prumo" data-view="2" aria-labelledby="prumo-title" hidden>
+    <div class="section-heading">
+      <div class="eyebrow">Prumo financeiro · próximas decisões</div><h1 id="prumo-title" tabindex="-1">O problema aparece antes de acontecer.</h1>
+      <p>O Prumo reúne saldo, compromissos e evolução financeira, sem misturar parcelas, transferências e consumo.</p>
+    </div>
+    <div class="panel prumo-card">
+      <div class="panel-heading"><span class="source-icon accent-icon" aria-hidden="true">↗</span><div><h2>Seu caixa nos próximos dias</h2><small>Com as previsões do exemplo</small></div><span id="risk-tag" class="status risk">Risco</span></div>
+      <div class="prumo-main">
+        <div><span class="metric-label">Menor saldo projetado</span><strong id="low-balance" class="prumo-value expense">−R$ 400</strong><span id="low-date" class="muted">No dia 10, antes do recebimento seguinte.</span></div>
+        <svg class="gauge" viewBox="0 0 150 92" role="img" aria-labelledby="gauge-title"><title id="gauge-title">Prumo de projeção: risco</title><path d="M15 71A60 60 0 0 1 135 71" fill="none" stroke="var(--track)" stroke-width="11" stroke-linecap="round"/><path d="M15 71A60 60 0 0 1 45 19" fill="none" stroke="var(--risk)" stroke-width="10" stroke-linecap="round"/><path d="M53 15A60 60 0 0 1 97 15" fill="none" stroke="var(--warning)" stroke-width="10" stroke-linecap="round"/><path d="M105 19A60 60 0 0 1 135 71" fill="none" stroke="var(--income)" stroke-width="10" stroke-linecap="round"/><g id="needle" transform="rotate(-48 75 71)"><path d="M75 71V25" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/><circle cx="75" cy="71" r="5" fill="var(--text)"/></g><text x="75" y="89" text-anchor="middle" fill="var(--muted)" font-size="9">PROJEÇÃO</text></svg>
+      </div>
+      <div class="timeline" aria-label="Saldo projetado por data">
+        <div><span>Hoje</span><strong id="balance-today">R$ 600</strong></div><div><span>Dia 5</span><strong id="balance-five">R$ 1.100</strong></div><div><span>Dia 10</span><strong id="balance-ten" class="expense">−R$ 400</strong></div><div><span>Dia 15</span><strong id="balance-fifteen">R$ 800</strong></div>
+      </div>
+      <details class="explanation"><summary>Por que o Prumo indica isso?</summary><p id="explanation-text">Saldo de R$ 600 + recebimento de R$ 500 − aluguel e fatura de R$ 1.500 = <strong>−R$ 400</strong> no dia 10. O recebimento do dia 15 acontece depois.</p></details>
+    </div>
+    <div class="panel next-action">
+      <div class="eyebrow">Próxima ação</div><h2 id="action-title">Encontre R$ 400 até o dia 10</h2>
+      <p id="action-text">Antes do vencimento, confirme se existe dinheiro disponível adicional ou renegocie algum compromisso. O objetivo é impedir que o saldo fique negativo.</p>
+      <button id="simulate" type="button" class="primary">Simular mais R$ 400 disponíveis <span aria-hidden="true">↗</span></button>
+      <p id="simulation-note" class="micro">Simulação, não dinheiro recebido e nem recomendação para contratar crédito.</p>
+    </div>
+    <div class="mini-grid">
+      <article class="panel mini"><span>Hoje</span><strong>R$ 600</strong><small>Saldo fictício de referência</small></article>
+      <article class="panel mini"><span>Evolução</span><strong>Sem avaliação</strong><small>São necessários dois fechamentos reais e conferidos.</small></article>
+    </div>
+    <div id="simulation-feedback" role="status" aria-live="polite" class="sr-only"></div>
+    <button type="button" id="restart" class="secondary">Recomeçar o exemplo</button>
+  </section>
+  <footer><span>Protótipo de pesquisa · Dados inteiramente fictícios</span><button id="back" type="button" class="text-button" hidden>← Voltar</button></footer>
+</main>
+</body>
+</html>
